@@ -103,7 +103,9 @@
   .cm-steps { padding-left: 20px; margin: 8px 0 24px; }
   .cm-steps li { margin-bottom: 6px; }
   .cm-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
-  .cm-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); display: block; }
+  .cm-photos figure { margin: 0; }
+  .cm-photos img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
+  .cm-photos figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.4; }
   @media (max-width: 640px) { .cm-tiers { grid-template-columns: 1fr; } }
   .ex-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
   .empty-now { color: var(--muted); padding: 10px 0 30px; }
@@ -308,9 +310,10 @@
     <h2>Commissions</h2>
     <p class="sub">A one-of-a-kind piece made for you. My pottery is carried by Andrea Fisher Fine Pottery in Santa Fe and held in the collections of the Smithsonian National Museum of the American Indian, the Spencer Museum of Art, the Peabody Essex Museum, and others. I take a limited number of commissions each season.</p>
     <div class="cm-photos">
-      <img src="images/jar1.jpg" alt="Hand-painted jar by William Andrew Pacheco" loading="lazy">
-      <img src="images/jar2.jpg" alt="Hand-painted jar by William Andrew Pacheco" loading="lazy">
+      <figure><img src="images/cm-large-jar.jpg" alt="Black-on-white jar with a recurved neck and a double sauropod design" loading="lazy"><figcaption>Large jar with a double sauropod design · 14 in. tall · 2024</figcaption></figure>
+      <figure><img src="images/cm-medium-vase.jpg" alt="Black-on-white vase with a two-panel dinosaur and geometric design" loading="lazy"><figcaption>Vase with a two-panel dinosaur and geometric design · 12.75 in. tall · 2026</figcaption></figure>
     </div>
+    <p class="ex-note" style="margin-top:0">Photos courtesy of Andrea Fisher Fine Pottery.</p>
     <h3>Starting prices</h3>
     <div class="cm-tiers">
       <div class="cm-tier"><b>Small jar or vessel</b><span>About 6–8 in. tall · from $550</span></div>

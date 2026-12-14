@@ -91,7 +91,12 @@
   .tabs button { flex: 1; max-width: 260px; background: none; border: 0; border-bottom: 3px solid transparent; padding: 14px 10px 12px; font-weight: 700; font-size: 16px; color: var(--muted); }
   .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
   .tabs .badge { font-weight: 600; font-size: 12px; color: var(--muted); margin-left: 4px; }
-  body[data-tab="now"] .tab-mugs, body[data-tab="mugs"] .tab-now { display: none !important; }
+  body:not([data-tab="now"]) .tab-now, body:not([data-tab="mugs"]) .tab-mugs, body:not([data-tab="examples"]) .tab-ex { display: none !important; }
+  .ex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+  .ex-grid figure { margin: 0; }
+  .ex-grid img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+  @media (max-width: 640px) { .ex-grid { grid-template-columns: 1fr; } }
+  .ex-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
   .empty-now { color: var(--muted); padding: 10px 0 30px; }
   header .kicker { letter-spacing: .18em; text-transform: uppercase; font-size: 13px; color: var(--muted); font-weight: 600; }
   header h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 6vw, 52px); line-height: 1.08; margin: 10px 0 14px; }
@@ -261,6 +266,7 @@
 <nav class="tabs" aria-label="Shop sections"><div class="in" role="tablist">
   <button type="button" role="tab" id="tabNow" data-tab="now" aria-selected="true">Available now</button>
   <button type="button" role="tab" id="tabMugs" data-tab="mugs" aria-selected="false">Mugs<span class="badge" id="mugBadge"></span></button>
+  <button type="button" role="tab" id="tabEx" data-tab="examples" aria-selected="false">Examples</button>
 </div></nav>
 
 <main class="wrap" id="orderArea">
@@ -271,6 +277,22 @@
     <div class="grid" id="invGrid"></div>
   </section>
   <p class="empty-now tab-now" id="emptyNow">Loading pieces…</p>
+
+  <section id="examples" class="tab-ex">
+    <h2>Mugs from the last round</h2>
+    <p class="sub">A few of the finished mugs. Every one is hand-painted, so yours will be one of a kind.</p>
+    <div class="ex-grid">
+      <figure><img src="images/examples/mug1.jpg" alt="Dinosaur mug with stepped Pueblo designs" loading="lazy" width="800" height="600"></figure>
+      <figure><img src="images/examples/mug2.jpg" alt="Two dinosaur mugs with stepped bands" loading="lazy" width="800" height="600"></figure>
+      <figure><img src="images/examples/mug3.jpg" alt="Single dinosaur mug with stepped designs" loading="lazy" width="800" height="600"></figure>
+      <figure><img src="images/examples/mug4.jpg" alt="Two dinosaur mugs, one with a name" loading="lazy" width="800" height="600"></figure>
+      <figure><img src="images/examples/mug5.jpg" alt="Three mugs: a Greek-inspired MOM mug and two named dinosaur mugs" loading="lazy" width="800" height="600"></figure>
+      <figure><img src="images/examples/mug6.jpg" alt="Two named dinosaur mugs with wave and stepped bands" loading="lazy" width="800" height="600"></figure>
+      <figure><img src="images/examples/mug7.jpg" alt="Two dinosaur mugs with wave and stepped bands" loading="lazy" width="800" height="600"></figure>
+      <figure><img src="images/examples/mug8.jpg" alt="Two named dinosaur mugs, DUNCAN and LUCAS" loading="lazy" width="800" height="600"></figure>
+    </div>
+    <p class="ex-note">&copy; 2026 William Andrew Pacheco / Kewa Clay. These designs and photos are copyrighted. Please don't copy or reuse them without permission.</p>
+  </section>
 
   <section id="mugDesigns" class="tab-mugs">
     <h2 id="mugH">1. Pick your designs</h2>
@@ -535,7 +557,7 @@
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
     if (scroll) document.querySelector(".tabs").scrollIntoView({ block: "start" });
   }
-  showTab(/^#(waitlist|goodToKnow|mugs)$/.test(location.hash) ? "mugs" : "now");
+  showTab(/^#(waitlist|goodToKnow|mugs)$/.test(location.hash) ? "mugs" : /^#examples$/.test(location.hash) ? "examples" : "now");
   document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab, window.scrollY > document.querySelector(".tabs").offsetTop)));
   document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); showTab(a.dataset.go);

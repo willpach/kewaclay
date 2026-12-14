@@ -15,7 +15,7 @@
     shopName: "Kewa Clay",
     cashtag: "$WillPachecoClay",       // ← your Cash App $cashtag
     endpoint: "https://script.google.com/macros/s/AKfycbzmRh3w_ziBBOd7Vd1VH3CGSjHeaEyxBDKl3Lhz6a1rDq6ydiQf-WzaEI4x5YV8JHlrmQ/exec", // Google Sheet connection
-    deadline: "2026-11-22T23:59:00-07:00",
+    deadline: "2027-01-02T23:59:00-07:00",
     soldOut: false,                    // true = this round is full: no new orders
     showInventory: true,
     // Sale on the "Available now" pieces. Prices round to the dollar; the glaze add-on stays full price.
@@ -24,14 +24,14 @@
             name: "Black Friday sale", datesLabel: "now through Mon, Nov 30" },
     glazePrice: 15,                    // add-on to glaze a decorative piece food safe
     glazeReadyLabel: "ready after the Dec 5 firing (pickup week of Dec 7)",               // "Available now" section, read from the Inventory tab of the Sheet
-    deadlineLabel: "Sunday, Nov 22",
-    readyLabel: "Pickup starts the week of Monday, Dec 7",
-    basePrice: 30,
+    deadlineLabel: "Friday, Jan 2",
+    readyLabel: "Pickup starts the week of Jan 10",
+    basePrice: 35,
     nameExtra: 5,
     depositPercent: 50,                // deposit = this % of the order total, rounded up to the dollar
     depositMin: 20,                    // ...but never less than this
     fullPayDiscountPerMug: 2,          // $ off each mug when paid in full now
-    // Multi-mug deals: each set of 4 saves $20 (4 for $100), each pair saves $5 (2 for $55).
+    // Multi-mug deals: each set of 4 saves $20 (4 for $120), each pair saves $5 (2 for $65).
     // Discounts don't combine: buyers automatically get whichever saves them more.
     bundles: [ { size: 4, off: 20, label: "4-mug set" }, { size: 2, off: 5, label: "2-mug pair" } ],
     nameMaxLength: 12,
@@ -42,10 +42,6 @@
         blurb: "Smiling dinosaurs with Mesa Verde and Pueblo-inspired stepped bands and lines. Designs vary." },
       { group: "dino", id: "dinogreek",  title: "Dinosaur with Greek-inspired designs", extra: 0, imgs: ["images/dino-greek.jpg"],
         blurb: "Smiling dinosaurs with Greek-inspired leaf panels and banding. Designs vary." },
-      { group: "artist", id: "robert",    title: "Designed by Robert Tenorio", extra: 10, imgs: ["images/robert.jpg"],
-        blurb: "Robert chooses the design, so each mug is one of a kind." },
-      { group: "artist", id: "rose",      title: "Designed by Rose Pacheco",   extra: 0,  imgs: ["images/rose.jpg"],
-        blurb: "Each mug is hand-painted and one of a kind." },
       { group: "pattern", id: "mesaverde", title: "Mesa Verde–inspired", extra: 0, imgs: ["images/mesaverde.jpg"],
         blurb: "No dinosaurs: stepped, hatched and geometric Mesa Verde–inspired patterns. Designs will vary." },
       { group: "pattern", id: "greek", title: "Greek-inspired", extra: 0, imgs: ["images/greek.jpg"],
@@ -242,12 +238,12 @@
   <h1 id="heroTitle">Kewa Clay</h1>
   <p class="tagline">Pottery by William Andrew Pacheco</p>
   <p id="heroText">Hand-painted and fired in small batches. Every piece is one of a kind.</p>
-  <p class="limited" id="limitedNote">Last one! Only 1 mug left this round.</p>
+  <p class="limited" id="limitedNote">Only 30 mugs available this round.</p>
   <div class="facts">
-    <span class="fact">16 oz · $30</span>
+    <span class="fact">16 oz · $35</span>
     <span class="fact">Save on 2 or 4</span>
-    <span class="fact" id="factDeadline">Orders close Nov 22</span>
-    <span class="fact" id="factReady">Pickup week of Dec 7</span>
+    <span class="fact" id="factDeadline">Orders close Jan 2</span>
+    <span class="fact" id="factReady">Pickup week of Jan 10</span>
   </div>
   <p class="help" style="margin-top:12px"><a href="#goodToKnow" data-go="mugs" style="color:inherit">Mug care, deposit &amp; details ↓</a></p>
   <div class="update-box">
@@ -281,8 +277,6 @@
     <p class="sub" id="mugSub">Tap “Add mug” for each one you want. You can add the same design more than once.</p>
     <h3 class="group-h">Dinosaur mugs <span class="by">by William Andrew Pacheco</span></h3>
     <div class="grid" id="designGrid"></div>
-    <h3 class="group-h">Designed by guest artists</h3>
-    <div class="grid" id="artistGrid"></div>
     <h3 class="group-h">Pattern mugs (no dinosaurs)</h3>
     <div class="grid" id="patternGrid"></div>
   </section>
@@ -427,7 +421,7 @@
     <div class="gtk">
       <div><h3>Handmade, one of a kind</h3><p>Every mug is hand-painted and fired in small batches, so no two are exactly alike. If you order a set, the mugs will share a style but won't be identical.</p></div>
       <div><h3>Care</h3><p>Food safe for coffee, tea and other drinks. Hand-wash only.</p></div>
-      <div><h3>Size &amp; price</h3><p>All mugs are 16 oz and $30. Robert Tenorio designs are $40. Add a custom name for $5.</p></div>
+      <div><h3>Size &amp; price</h3><p>All mugs are 16 oz and $35. Add a custom name for $5.</p></div>
       <div><h3>Deals</h3><p>Save $5 on 2 mugs or $20 on 4. Or pay in full and save $2 per mug. Discounts don't combine; you automatically get the bigger one.</p></div>
       <div><h3>Deposit</h3><p>50% of your total (at least $20) holds your order. The rest is due at pickup. Pay with Cash App ($WillPachecoClay).</p></div>
       <div><h3>Dates</h3><p>Orders close Sunday, Nov 22. Mugs are ready starting the week of Dec 7. I'll email you to arrange pickup or delivery.</p></div>
@@ -504,7 +498,7 @@
   </div>
 </div>
 <div class="steps" aria-hidden="true"></div>
-<footer class="wrap">Questions? Email me: <a href="mailto:kewaeats@gmail.com?subject=Mug%20order%20question">kewaeats@gmail.com</a> · Kewa Clay · Every piece is hand-painted and fired with care. Mugs are food safe · hand-wash only.</footer>
+<footer class="wrap">Questions? Email me: <a href="mailto:kewaeats@gmail.com?subject=Mug%20order%20question">kewaeats@gmail.com</a> · Kewa Clay · Every piece is hand-painted and fired with care. Mugs are food safe · hand-wash only.<br>&copy; 2026 William Andrew Pacheco / Kewa Clay. All designs and photos are copyrighted. Please don't copy or reuse them without permission.</footer>
 <div class="band" aria-hidden="true"></div>
 
 <script>

@@ -689,7 +689,11 @@
     if (scroll) document.querySelector(".tabs").scrollIntoView({ block: "start" });
   }
   showTab(/^#(waitlist|goodToKnow|mugs)$/.test(location.hash) ? "mugs" : /^#examples$/.test(location.hash) ? "examples" : /^#commissions$/.test(location.hash) ? "commissions" : /^#process$/.test(location.hash) ? "process" : "now");
-  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab, window.scrollY > document.querySelector(".tabs").offsetTop)));
+  // Visitor counts (GoatCounter, no cookies): each tab a visitor opens is counted as /kewaclay/tab/<name>
+  function countTab(t) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/kewaclay/tab/" + t, title: "Tab: " + t, event: false }); } catch (e) {}
+  }
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { showTab(b.dataset.tab, window.scrollY > document.querySelector(".tabs").offsetTop); countTab(b.dataset.tab); }));
   document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); showTab(a.dataset.go);
     const target = document.querySelector(a.getAttribute("href"));
@@ -1168,5 +1172,6 @@
   render();
 })();
 </script>
+<script data-goatcounter="https://puebloeats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -90,8 +90,9 @@
   .tabs .in { max-width: 980px; margin: 0 auto; padding: 0 20px; display: flex; gap: 6px; }
   .tabs button { flex: 1; max-width: 260px; background: none; border: 0; border-bottom: 3px solid transparent; padding: 14px 10px 12px; font-weight: 700; font-size: 16px; color: var(--muted); }
   .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  @media (max-width: 640px) { .tabs .in { flex-wrap: wrap; padding: 0 6px; gap: 0; } .tabs button { flex: 1 1 auto; max-width: none; padding: 11px 8px 9px; font-size: 14px; white-space: nowrap; } }
   .tabs .badge { font-weight: 600; font-size: 12px; color: var(--muted); margin-left: 4px; }
-  body:not([data-tab="now"]) .tab-now, body:not([data-tab="mugs"]) .tab-mugs, body:not([data-tab="examples"]) .tab-ex, body:not([data-tab="commissions"]) .tab-cm { display: none !important; }
+  body:not([data-tab="now"]) .tab-now, body:not([data-tab="mugs"]) .tab-mugs, body:not([data-tab="examples"]) .tab-ex, body:not([data-tab="commissions"]) .tab-cm, body:not([data-tab="process"]) .tab-pr { display: none !important; }
   .ex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
   .ex-grid figure { margin: 0; }
   .ex-grid img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
@@ -107,6 +108,11 @@
   .cm-photos img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
   .cm-photos figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.4; }
   @media (max-width: 640px) { .cm-tiers { grid-template-columns: 1fr; } }
+  .pr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 0 26px; align-items: start; }
+  .pr-grid figure { margin: 0; }
+  .pr-grid img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
+  .pr-grid figcaption { font-size: 14px; line-height: 1.45; margin-top: 6px; color: var(--ink); }
+  @media (max-width: 640px) { .pr-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .pr-grid figcaption { font-size: 13px; } }
   .ex-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
   .empty-now { color: var(--muted); padding: 10px 0 30px; }
   header .kicker { letter-spacing: .18em; text-transform: uppercase; font-size: 13px; color: var(--muted); font-weight: 600; }
@@ -278,6 +284,7 @@
   <button type="button" role="tab" id="tabNow" data-tab="now" aria-selected="true">Available now</button>
   <button type="button" role="tab" id="tabMugs" data-tab="mugs" aria-selected="false">Mugs<span class="badge" id="mugBadge"></span></button>
   <button type="button" role="tab" id="tabEx" data-tab="examples" aria-selected="false">Examples</button>
+  <button type="button" role="tab" id="tabPr" data-tab="process" aria-selected="false">Process</button>
   <button type="button" role="tab" id="tabCm" data-tab="commissions" aria-selected="false">Commissions</button>
 </div></nav>
 
@@ -304,6 +311,49 @@
       <figure><img src="images/examples/mug8.jpg" alt="Two named dinosaur mugs, DUNCAN and LUCAS" loading="lazy" width="800" height="600"></figure>
     </div>
     <p class="ex-note">&copy; 2026 William Andrew Pacheco / Kewa Clay. These designs and photos are copyrighted. Please don't copy or reuse them without permission.</p>
+  </section>
+
+  <section id="process" class="tab-pr">
+    <h2>From clay to finished piece</h2>
+    <p class="sub">How my pottery is made, step by step. The pieces shown here use a commercial low-fire clay and a matte underglaze paint, fired in a kiln. I still hand-build, coil, sand, and prepare every surface the traditional way. Sometimes I paint on greenware, and sometimes after a first (bisque) firing, when the pot is sturdier.</p>
+    <h3>1. Building</h3>
+    <div class="pr-grid">
+        <figure><img src="images/process/p1895.jpg" alt="Hand pinching the rim of a coil-built pot" loading="lazy"><figcaption>Every piece is hand-built with coils, then pinched and thinned by hand.</figcaption></figure>
+        <figure><img src="images/process/p1897.jpg" alt="Shaping a pot set in a supporting base on a turntable" loading="lazy"><figcaption>Shaping the pot as it rises. It sits in a supporting base: some Pueblo potters call it a puki, but today it's any bowl or form that holds the pot while it's built.</figcaption></figure>
+        <figure><img src="images/process/p1893.jpg" alt="Freshly built pots drying in their bases, with bowls drying on the shelf above" loading="lazy"><figcaption>Two pots just after building, firming up to leather-hard in their bases. Above them, bowls drying.</figcaption></figure>
+    </div>
+    <h3>2. Drying and sanding</h3>
+    <div class="pr-grid">
+        <figure><img src="images/process/p1894.jpg" alt="Shelf of dried and sanded bowls" loading="lazy"><figcaption>Once bone dry, each piece is sanded, first roughly to find its final shape, then smoother and smoother. I love rims that flow and undulate, dipping deep or rising to high peaks.</figcaption></figure>
+        <figure><img src="images/process/p1891.jpg" alt="Shelf of sanded bowls and vases" loading="lazy"><figcaption>Bowls and vases sanded and ready for painting.</figcaption></figure>
+        <figure><img src="images/process/p1896.jpg" alt="Tall smooth white vase ready to paint" loading="lazy"><figcaption>A tall vase ready to paint. Sometimes I polish a little before painting.</figcaption></figure>
+    </div>
+    <h3>3. Painting</h3>
+    <div class="pr-grid">
+        <figure><img src="images/process/p1900.jpg" alt="Painting the first lines of a dinosaur on a vase" loading="lazy"><figcaption>The first lines go on freehand with a fine brush.</figcaption></figure>
+        <figure><img src="images/process/p1901.jpg" alt="Full dinosaur outline painted on a vase" loading="lazy"><figcaption>The dinosaurs take shape around the curve of the pot.</figcaption></figure>
+        <figure><img src="images/process/p1898.jpg" alt="Tall vase with a finished dinosaur outline" loading="lazy"><figcaption>An outline finished on a tall vase.</figcaption></figure>
+        <figure><img src="images/process/p1899.jpg" alt="Tall vase with the black filled in around white dinosaurs" loading="lazy"><figcaption>Then the black is filled in around the dinosaurs, leaving them in white.</figcaption></figure>
+        <figure><img src="images/process/p1902.jpg" alt="Mug on a banding wheel with pencil guidelines and black paint" loading="lazy"><figcaption>Mugs get the same treatment: pencil guidelines on the banding wheel, then bands and dinosaurs in black.</figcaption></figure>
+    </div>
+    <h3>4. Firing</h3>
+    <div class="pr-grid">
+        <figure><img src="images/process/p1890.jpg" alt="Two finished vases and a bowl with black-and-white dinosaur designs" loading="lazy"><figcaption>After painting, each piece is fired again to mature the black. Most pieces are left matte. Mugs and small bowls for food get a low-fire food-safe glaze.</figcaption></figure>
+    </div>
+
+    <h2 style="margin-top:36px">The traditional Kewa process</h2>
+    <p class="sub">I've worked with traditional materials for many years, and I'm returning to them soon. Using commercial clay has been a matter of time while I was in school, since hand-processing native clay takes a long time.</p>
+    <ol class="cm-steps">
+      <li><b>Gathering.</b> I gather clay and temper in the hills near Kewa, sift out debris and rocks, and mix clay and temper in proportions I've favored over the years. Sometimes I blend in other clays, like Redart or kaolin, to build a body for a specific use. Bigger and sculptural pieces need a balance of elasticity and strength.</li>
+      <li><b>Building and drying.</b> Pots are hand-built, then dried to bone dry in the sun or beside the fireplace or stove.</li>
+      <li><b>Sanding.</b> A rough sanding gives the pot its final shape and form, then finer sanding smooths it.</li>
+      <li><b>White slip.</b> The pot is warmed, in the sun on hot days or in the oven, and a traditional white slip goes on in many thin coats, like terra sigillata. In older days it was applied with strips of cotton cloth. Each coat dampens the pot, so it rests and warms again between coats, sometimes for hours, until it turns white. Then I burnish it with cloth. The slip is sensitive: fingerprints, sweat, and oils show up after firing. One potter once wrapped pots at this stage in newspaper, and the print came out in the firing.</li>
+      <li><b>Red slip.</b> Traditional Kewa pottery has red slip on the base and inside; some large jars had it only in the top few inches inside. I used red slip when I started as a kid, but over the years I've come to prefer bold black and white.</li>
+      <li><b>Painting.</b> Traditionally, the paint is a plant pigment, most often bee-weed, boiled down to a syrup. It's pale and hard to see on the pot, so on old pieces you can sometimes spot where the artist lost track of a line. In the fire, it stains the white slip black, and the change from tan to black can be dramatic.</li>
+      <li><b>Firing.</b> Pots can be fired outdoors in a bonfire-like kiln. That brings risks: sudden rises and drops in temperature can crack a pot, and fuel leaning on it leaves "fire clouds." A kiln gives more control over what happens in the firing.</li>
+      <li><b>After the fire.</b> Some potters seal the surface with oil or egg white. For everyday use, a pot can be dipped in hot water and seasoned with oil, and with use it becomes somewhat waterproof. Low firing suited water jars: the porous clay lets water evaporate from the surface, keeping the water inside cool.</li>
+    </ol>
+    <p class="ex-note">&copy; 2026 William Andrew Pacheco / Kewa Clay. All designs and photos are copyrighted. Please don't copy or reuse them without permission.</p>
   </section>
 
   <section id="commissions" class="tab-cm">
@@ -638,7 +688,7 @@
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
     if (scroll) document.querySelector(".tabs").scrollIntoView({ block: "start" });
   }
-  showTab(/^#(waitlist|goodToKnow|mugs)$/.test(location.hash) ? "mugs" : /^#examples$/.test(location.hash) ? "examples" : /^#commissions$/.test(location.hash) ? "commissions" : "now");
+  showTab(/^#(waitlist|goodToKnow|mugs)$/.test(location.hash) ? "mugs" : /^#examples$/.test(location.hash) ? "examples" : /^#commissions$/.test(location.hash) ? "commissions" : /^#process$/.test(location.hash) ? "process" : "now");
   document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab, window.scrollY > document.querySelector(".tabs").offsetTop)));
   document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); showTab(a.dataset.go);

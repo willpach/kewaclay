@@ -91,11 +91,20 @@
   .tabs button { flex: 1; max-width: 260px; background: none; border: 0; border-bottom: 3px solid transparent; padding: 14px 10px 12px; font-weight: 700; font-size: 16px; color: var(--muted); }
   .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
   .tabs .badge { font-weight: 600; font-size: 12px; color: var(--muted); margin-left: 4px; }
-  body:not([data-tab="now"]) .tab-now, body:not([data-tab="mugs"]) .tab-mugs, body:not([data-tab="examples"]) .tab-ex { display: none !important; }
+  body:not([data-tab="now"]) .tab-now, body:not([data-tab="mugs"]) .tab-mugs, body:not([data-tab="examples"]) .tab-ex, body:not([data-tab="commissions"]) .tab-cm { display: none !important; }
   .ex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
   .ex-grid figure { margin: 0; }
   .ex-grid img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
   @media (max-width: 640px) { .ex-grid { grid-template-columns: 1fr; } }
+  .cm-tiers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0; }
+  .cm-tier { background: var(--soft); border-radius: var(--radius); padding: 14px 16px; }
+  .cm-tier b { display: block; font-size: 16px; }
+  .cm-tier span { color: var(--muted); font-size: 14px; }
+  .cm-steps { padding-left: 20px; margin: 8px 0 24px; }
+  .cm-steps li { margin-bottom: 6px; }
+  .cm-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+  .cm-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); display: block; }
+  @media (max-width: 640px) { .cm-tiers { grid-template-columns: 1fr; } }
   .ex-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
   .empty-now { color: var(--muted); padding: 10px 0 30px; }
   header .kicker { letter-spacing: .18em; text-transform: uppercase; font-size: 13px; color: var(--muted); font-weight: 600; }
@@ -267,6 +276,7 @@
   <button type="button" role="tab" id="tabNow" data-tab="now" aria-selected="true">Available now</button>
   <button type="button" role="tab" id="tabMugs" data-tab="mugs" aria-selected="false">Mugs<span class="badge" id="mugBadge"></span></button>
   <button type="button" role="tab" id="tabEx" data-tab="examples" aria-selected="false">Examples</button>
+  <button type="button" role="tab" id="tabCm" data-tab="commissions" aria-selected="false">Commissions</button>
 </div></nav>
 
 <main class="wrap" id="orderArea">
@@ -292,6 +302,74 @@
       <figure><img src="images/examples/mug8.jpg" alt="Two named dinosaur mugs, DUNCAN and LUCAS" loading="lazy" width="800" height="600"></figure>
     </div>
     <p class="ex-note">&copy; 2026 William Andrew Pacheco / Kewa Clay. These designs and photos are copyrighted. Please don't copy or reuse them without permission.</p>
+  </section>
+
+  <section id="commissions" class="tab-cm">
+    <h2>Commissions</h2>
+    <p class="sub">A one-of-a-kind piece made for you. My pottery is carried by Andrea Fisher Fine Pottery in Santa Fe and held in the collections of the Smithsonian National Museum of the American Indian, the Spencer Museum of Art, the Peabody Essex Museum, and others. I take a limited number of commissions each season.</p>
+    <div class="cm-photos">
+      <img src="images/jar1.jpg" alt="Hand-painted jar by William Andrew Pacheco" loading="lazy">
+      <img src="images/jar2.jpg" alt="Hand-painted jar by William Andrew Pacheco" loading="lazy">
+    </div>
+    <h3>Starting prices</h3>
+    <div class="cm-tiers">
+      <div class="cm-tier"><b>Small jar or vessel</b><span>About 6–8 in. tall · from $550</span></div>
+      <div class="cm-tier"><b>Medium vessel</b><span>About 10–12 in. tall · from $850</span></div>
+      <div class="cm-tier"><b>Large vessel</b><span>14 in. and taller · from $1,200</span></div>
+      <div class="cm-tier"><b>Custom bowl or mug set</b><span>Priced by size and design · ask for a quote</span></div>
+    </div>
+    <h3>How it works</h3>
+    <ol class="cm-steps">
+      <li>Tell me what you have in mind below: the kind of piece, the size, and any designs, names, or meaning you'd like in it.</li>
+      <li>I'll email you within a few days with ideas and a price.</li>
+      <li>If you'd like to go ahead, a 50% deposit holds your spot.</li>
+      <li>Your piece is hand-built or hand-painted and fired, usually in 6–8 weeks. I'll send photos along the way.</li>
+      <li>Pay the balance when it's done, then pick it up near Santo Domingo / Santa Fe or have it shipped (shipping extra).</li>
+    </ol>
+    <form class="panel" id="cmForm" novalidate style="max-width:640px;margin:0 auto">
+      <div id="cmBody">
+        <h2 style="font-size:26px">Request a commission</h2>
+        <p class="sub">No payment now. I'll reply with a quote.</p>
+        <label class="field">Name
+          <input type="text" name="cName" autocomplete="name" required>
+        </label>
+        <label class="field">Email
+          <input type="email" name="cEmail" autocomplete="email" required>
+        </label>
+        <label class="field">Phone <span class="opt">(optional)</span>
+          <input type="tel" name="cPhone" autocomplete="tel">
+        </label>
+        <fieldset>
+          <legend>What kind of piece?</legend>
+          <label class="choice"><input type="radio" name="cKind" value="Small jar or vessel" checked><span>Small jar or vessel (from $550)</span></label>
+          <label class="choice"><input type="radio" name="cKind" value="Medium vessel"><span>Medium vessel (from $850)</span></label>
+          <label class="choice"><input type="radio" name="cKind" value="Large vessel"><span>Large vessel (from $1,200)</span></label>
+          <label class="choice"><input type="radio" name="cKind" value="Custom bowl or mug set"><span>Custom bowl or mug set</span></label>
+          <label class="choice"><input type="radio" name="cKind" value="Not sure yet"><span>Not sure yet</span></label>
+        </fieldset>
+        <label class="field">Your ideas
+          <textarea name="cIdeas" rows="4" placeholder="Dinosaurs, stepped designs, a family name, colors, what the piece is for…"></textarea>
+        </label>
+        <label class="field">Budget <span class="opt">(optional)</span>
+          <input type="text" name="cBudget" placeholder="$600">
+        </label>
+        <label class="field">Is there a date you need it by? <span class="opt">(optional)</span>
+          <input type="text" name="cDate" placeholder="A birthday in May">
+        </label>
+        <fieldset>
+          <legend>Pickup or shipping?</legend>
+          <label class="choice"><input type="radio" name="cShip" value="Pickup" checked><span>Pickup</span></label>
+          <label class="choice"><input type="radio" name="cShip" value="Ship"><span>Ship it (shipping extra)</span></label>
+        </fieldset>
+        <button class="btn" type="button" id="cmBtn" style="width:100%">Send request</button>
+        <div class="err" id="cmErr"></div>
+      </div>
+      <div id="cmDone" style="display:none;text-align:center">
+        <h2 style="font-size:26px">Request sent</h2>
+        <p class="sub" style="margin:0">Thank you. I'll email you within a few days with ideas and a price. Questions? Email me: <a href="mailto:kewaeats@gmail.com?subject=Commission%20question">kewaeats@gmail.com</a></p>
+      </div>
+    </form>
+    <p class="ex-note">&copy; 2026 William Andrew Pacheco / Kewa Clay. All designs and photos are copyrighted.</p>
   </section>
 
   <section id="mugDesigns" class="tab-mugs">
@@ -557,7 +635,7 @@
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
     if (scroll) document.querySelector(".tabs").scrollIntoView({ block: "start" });
   }
-  showTab(/^#(waitlist|goodToKnow|mugs)$/.test(location.hash) ? "mugs" : /^#examples$/.test(location.hash) ? "examples" : "now");
+  showTab(/^#(waitlist|goodToKnow|mugs)$/.test(location.hash) ? "mugs" : /^#examples$/.test(location.hash) ? "examples" : /^#commissions$/.test(location.hash) ? "commissions" : "now");
   document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab, window.scrollY > document.querySelector(".tabs").offsetTop)));
   document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); showTab(a.dataset.go);
@@ -990,6 +1068,34 @@
       err.style.display = "block"; return;
     }
     $("#waitBody").style.display = "none"; $("#waitDone").style.display = "block";
+  });
+
+
+  // Commission requests (go to the Commissions tab of the Sheet; older script versions put them in Orders)
+  $("#cmBtn").addEventListener("click", async () => {
+    const f = new FormData($("#cmForm")), err = $("#cmErr");
+    const name = (f.get("cName") || "").trim(), email = (f.get("cEmail") || "").trim(), ideas = (f.get("cIdeas") || "").trim();
+    const probs = [];
+    if (!name) probs.push("Add your name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) probs.push("Add your email address.");
+    if (!ideas) probs.push("Tell me a little about what you'd like.");
+    if (probs.length) { err.innerHTML = probs.join("<br>"); err.style.display = "block"; return; }
+    err.style.display = "none";
+    const btn = $("#cmBtn"); btn.disabled = true; btn.textContent = "Sending…";
+    const kind = f.get("cKind") || "", budget = (f.get("cBudget") || "").trim(), date = (f.get("cDate") || "").trim(), ship = f.get("cShip") || "";
+    try {
+      if (!CONFIG.endpoint) throw new Error("no-endpoint");
+      await fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams({
+        type: "commission", orderId: "C-" + Date.now().toString(36).toUpperCase(), name, email, phone: (f.get("cPhone") || "").trim(),
+        kind, ideas, budget, date, fulfillment: ship,
+        mugs: "COMMISSION REQUEST: " + kind, notes: ideas + (budget ? " | Budget: " + budget : "") + (date ? " | Needed by: " + date : "")
+      }) });
+    } catch (e) {
+      btn.disabled = false; btn.textContent = "Send request";
+      err.innerHTML = "Something went wrong. Please email kewaeats@gmail.com with your request.";
+      err.style.display = "block"; return;
+    }
+    $("#cmBody").style.display = "none"; $("#cmDone").style.display = "block";
   });
 
   // Floating total bar: shows once there are mugs, hides when the full total panel is on screen

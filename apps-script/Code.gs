@@ -1,5 +1,5 @@
 /**
- * KewaClay — orders, waitlist and inventory → Google Sheet   (v3)
+ * KewaClay — orders, waitlist and inventory → Google Sheet   (v4)
  *
  * Updating: Extensions → Apps Script → paste this whole file → Save →
  *   Deploy → Manage deployments → pencil (Edit) → Version: New version → Deploy.
@@ -11,6 +11,7 @@
  *   first tab (or "Orders") — pre-orders and one-of-a-kind purchases
  *   "Waitlist"              — waitlist sign-ups
  *   "Inventory"             — one-of-a-kind pieces shown in "Available now"
+ *   "Commissions"           — commission requests (made automatically on the first one)
  *                             Status: Available (shows with Buy button), Sold (shows SOLD), anything else = hidden
  *                             Glaze option: Yes = buyer can add food-safe glaze; No = not offered
  */
@@ -82,6 +83,18 @@ function doPost(e) {
         w.getRange(1, 1, 1, WAITLIST_HEADERS.length).setFontWeight("bold");
       }
       w.appendRow([new Date(), p.name, p.email, p.phone, p.designs, p.count, p.size, p.notes, ""]);
+      return ContentService.createTextOutput("ok");
+    }
+
+    if (p.type === "commission") {
+      let cm = ss.getSheetByName("Commissions");
+      if (!cm) {
+        cm = ss.insertSheet("Commissions");
+        cm.appendRow(["Received", "Request #", "Name", "Email", "Phone", "Kind of piece", "Ideas", "Budget", "Needed by", "Pickup / ship", "Quote", "Deposit paid?", "Status", "Notes"]);
+        cm.setFrozenRows(1);
+        cm.getRange(1, 1, 1, 14).setFontWeight("bold");
+      }
+      cm.appendRow([new Date(), p.orderId, p.name, p.email, p.phone, p.kind, p.ideas, p.budget, p.date, p.fulfillment, "", "", "New", ""]);
       return ContentService.createTextOutput("ok");
     }
 

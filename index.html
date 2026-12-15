@@ -41,11 +41,11 @@
     bundles: [ { size: 4, off: 20, label: "4-mug set" }, { size: 2, off: 5, label: "2-mug pair" } ],
     nameMaxLength: 12,
     designs: [
-      { group: "dino", id: "dinosaur",  title: "Dinosaur",                  extra: 0,  imgs: ["images/dinosaur.jpg"],
+      { group: "dino", id: "dinosaur",  title: "Dinosaur",                  extra: 0,  imgs: ["images/dinosaur.jpg", "images/examples/mug1.jpg", "images/examples/mug5.jpg"],
         blurb: "Just dinosaurs: one or more smiling dinosaurs around the mug. The number and placement vary." },
-      { group: "dino", id: "dinopueblo", title: "Dinosaur with Mesa Verde / Pueblo designs", extra: 0, imgs: ["images/dino-mesaverde.jpg"],
+      { group: "dino", id: "dinopueblo", title: "Dinosaur with Mesa Verde / Pueblo designs", extra: 0, imgs: ["images/dino-mesaverde.jpg", "images/examples/mug3.jpg", "images/examples/mug2.jpg", "images/examples/mug8.jpg", "images/examples/mug4.jpg"],
         blurb: "Smiling dinosaurs with Mesa Verde and Pueblo-inspired stepped bands and lines. Designs vary." },
-      { group: "dino", id: "dinogreek",  title: "Dinosaur with Greek-inspired designs", extra: 0, imgs: ["images/dino-greek.jpg"],
+      { group: "dino", id: "dinogreek",  title: "Dinosaur with Greek-inspired designs", extra: 0, imgs: ["images/dino-greek.jpg", "images/examples/mug7.jpg", "images/examples/mug6.jpg"],
         blurb: "Smiling dinosaurs with Greek-inspired leaf panels and banding. Designs vary." },
       { group: "pattern", id: "mesaverde", title: "Mesa Verde–inspired", extra: 0, imgs: ["images/mesaverde.jpg"],
         blurb: "No dinosaurs: stepped, hatched and geometric Mesa Verde–inspired patterns. Designs will vary." },
@@ -151,6 +151,7 @@
   .card { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
   .card .ph { aspect-ratio: 4 / 5; cursor: pointer; background: var(--soft); position: relative; overflow: hidden; }
   .card .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #mugDesigns .card .ph img { object-fit: contain; background: var(--soft); }
   .card .ph .dots { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
   .card .ph .dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.6); border: 1px solid rgba(0,0,0,.4); }
   .card .ph .dots span.on { background: #fff; border-color: #000; }
@@ -264,7 +265,7 @@
   <div class="kicker" id="kicker">Hand-painted black on white pottery</div>
   <h1 id="heroTitle">Kewa Clay</h1>
   <p class="tagline">Pottery by William Andrew Pacheco</p>
-  <p id="heroText">Hand-painted and fired in small batches. Every piece is one of a kind.</p>
+  <p id="heroText">Hand-painted dinosaur mugs, fired in small batches. Every one is one of a kind.</p>
   <p class="limited" id="limitedNote">Only 30 mugs available this round.</p>
   <div class="facts">
     <span class="fact">16 oz · $35</span>
@@ -286,8 +287,8 @@
 
 <div class="steps" aria-hidden="true"></div>
 <nav class="tabs" aria-label="Shop sections"><div class="in" role="tablist">
-  <button type="button" role="tab" id="tabNow" data-tab="now" aria-selected="true">Available now</button>
-  <button type="button" role="tab" id="tabMugs" data-tab="mugs" aria-selected="false">Mugs<span class="badge" id="mugBadge"></span></button>
+  <button type="button" role="tab" id="tabMugs" data-tab="mugs" aria-selected="true">Mugs<span class="badge" id="mugBadge"></span></button>
+  <button type="button" role="tab" id="tabNow" data-tab="now" aria-selected="false">Available now</button>
   <button type="button" role="tab" id="tabEx" data-tab="examples" aria-selected="false">Examples</button>
   <button type="button" role="tab" id="tabPr" data-tab="process" aria-selected="false">Process</button>
   <button type="button" role="tab" id="tabCm" data-tab="commissions" aria-selected="false">Commissions</button>
@@ -682,6 +683,7 @@
     $("#heroText").textContent = "Bowls and jars, hand-painted and one of a kind. Mugs are sold out this round.";
     $("#mugBadge").textContent = "· sold out";
     document.querySelector(".facts").style.display = "none";
+    $("#tabNow").parentNode.prepend($("#tabNow"));   // sold out: "Available now" leads again
     $("#mugDesigns").classList.add("mini");
     $("#mugH").textContent = "Mugs: sold out this round";
     $("#mugSub").textContent = "Tap a design to join the waitlist, and I'll email you when the next round opens.";
@@ -693,7 +695,8 @@
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
     if (scroll) document.querySelector(".tabs").scrollIntoView({ block: "start" });
   }
-  showTab(/^#(waitlist|goodToKnow|mugs)$/.test(location.hash) ? "mugs" : /^#examples$/.test(location.hash) ? "examples" : /^#commissions$/.test(location.hash) ? "commissions" : /^#process$/.test(location.hash) ? "process" : "now");
+  // Default tab: mugs while the round is open; once it's closed, lead with the one-of-a-kind pieces
+  showTab(/^#(waitlist|goodToKnow|mugs)$/.test(location.hash) ? "mugs" : /^#examples$/.test(location.hash) ? "examples" : /^#commissions$/.test(location.hash) ? "commissions" : /^#process$/.test(location.hash) ? "process" : /^#now$/.test(location.hash) ? "now" : (closed ? "now" : "mugs"));
   // Visitor counts (GoatCounter, no cookies): each tab a visitor opens is counted as /kewaclay/tab/<name>
   function countTab(t) {
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/kewaclay/tab/" + t, title: "Tab: " + t, event: false }); } catch (e) {}

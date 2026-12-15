@@ -1,5 +1,5 @@
 /**
- * KewaClay — orders, waitlist and inventory → Google Sheet   (v4)
+ * KewaClay — orders, waitlist and inventory → Google Sheet   (v5)
  *
  * Updating: Extensions → Apps Script → paste this whole file → Save →
  *   Deploy → Manage deployments → pencil (Edit) → Version: New version → Deploy.
@@ -62,6 +62,24 @@ function doGet(e) {
       });
     }
     return ContentService.createTextOutput(JSON.stringify({ items: items }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  if (p.type === "mugs") {
+    // How many mugs have been ordered since ?since=<date> (the page sends CONFIG.roundStart).
+    // Counts only rows whose Order # starts with "M-" (mug pre-orders), not B- one-of-a-kind buys.
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Orders") || SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    const since = p.since ? new Date(p.since) : new Date(0);
+    let ordered = 0;
+    if (sheet && sheet.getLastRow() > 1) {
+      const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 7).getValues();
+      rows.forEach(r => {
+        const when = r[0] instanceof Date ? r[0] : new Date(r[0]);
+        if (!(when instanceof Date) || isNaN(when) || when < since) return;
+        if (!/^M-/i.test(String(r[1] || ""))) return;
+        ordered += Number(r[6]) || 0;
+      });
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ordered: ordered }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   return ContentService.createTextOutput("ok");

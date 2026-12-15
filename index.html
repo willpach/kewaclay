@@ -17,6 +17,11 @@
     endpoint: "https://script.google.com/macros/s/AKfycbzmRh3w_ziBBOd7Vd1VH3CGSjHeaEyxBDKl3Lhz6a1rDq6ydiQf-WzaEI4x5YV8JHlrmQ/exec", // Google Sheet connection
     deadline: "2027-01-02T23:59:00-07:00",
     soldOut: false,                    // true = this round is full: no new orders
+    // Mug countdown. The page asks the Sheet how many mugs have been ordered since roundStart
+    // and shows the rest. If the Sheet can't be reached, it shows mugsLeft instead.
+    mugsTotal: 30,                     // mugs in this round
+    mugsLeft: 29,                      // fallback number, used only if the live count fails
+    roundStart: "2026-12-13T00:00:00-07:00",   // orders before this date belong to an earlier round
     showInventory: true,
     // Sale on the "Available now" pieces. Prices round to the dollar; the glaze add-on stays full price.
     // Add ?sale=1 to the page address to preview the sale before it starts.
@@ -1091,6 +1096,24 @@
     const b = c.querySelector("button"); b.disabled = true; b.textContent = "Sold";
     c.querySelector(".ph").insertAdjacentHTML("beforeend", '<span class="sold-badge">SOLD</span>');
   });
+  // Mug countdown: show the fallback number right away, then correct it from the Sheet.
+  function showMugsLeft(n) {
+    const el = $("#limitedNote");
+    if (!el || closed) return;
+    if (n <= 0)      el.textContent = "All " + CONFIG.mugsTotal + " mugs are spoken for.";
+    else if (n === 1) el.textContent = "Only 1 mug left this round.";
+    else              el.textContent = "Only " + n + " mugs available this round.";
+  }
+  if (CONFIG.mugsTotal) {
+    showMugsLeft(typeof CONFIG.mugsLeft === "number" ? CONFIG.mugsLeft : CONFIG.mugsTotal);
+    if (CONFIG.endpoint) {
+      fetch(CONFIG.endpoint + "?type=mugs&since=" + encodeURIComponent(CONFIG.roundStart || "") + "&t=" + Date.now())
+        .then(r => r.json())
+        .then(d => { if (d && typeof d.ordered === "number") showMugsLeft(CONFIG.mugsTotal - d.ordered); })
+        .catch(() => {});
+    }
+  }
+
   if (CONFIG.showInventory && CONFIG.endpoint) {
     fetch(CONFIG.endpoint + "?type=inventory&t=" + Date.now()).then(r => r.json()).then(d => renderInventory(d.items))
       .catch(() => { $("#emptyNow").textContent = "Couldn't load the pieces. Please refresh the page."; });

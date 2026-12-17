@@ -40,6 +40,40 @@
     // Discounts don't combine: buyers automatically get whichever saves them more.
     bundles: [ { size: 4, off: 20, label: "4-mug set" }, { size: 2, off: 5, label: "2-mug pair" } ],
     nameMaxLength: 12,
+    // Shipping estimator. Shows buyers a rough USPS Ground Advantage cost once they type a ZIP
+    // in their shipping address. It's only an estimate: you still email the real cost.
+    // Rates: USPS retail Ground Advantage, Notice 123 (effective Oct 4, 2026). USPS usually raises
+    // prices in January, so check usps.com and update the table when that happens.
+    shipping: {
+      firstMugLbs: 2,      // one 16 oz mug, boxed and padded
+      eachExtraLbs: 1.3,   // each additional mug in the same box
+      packingFee: 3,       // box, bubble wrap, tape
+      rangePercent: 15,    // show "about $X–$Y", where Y = X + this %
+      // price by pound (1–10 lb), zones 1–9. Over 10 lb uses the 10 lb row plus perExtraLb.
+      rates: [
+        /*1*/ [10.05, 10.45, 10.70, 11.10, 11.70, 12.10, 12.70, 13.65, 13.65],
+        /*2*/ [11.30, 12.00, 12.70, 13.50, 14.85, 15.85, 17.20, 19.80, 19.80],
+        /*3*/ [11.80, 12.50, 13.15, 14.20, 15.70, 17.20, 19.70, 23.15, 23.15],
+        /*4*/ [13.05, 13.55, 14.45, 15.65, 17.80, 19.70, 22.30, 25.65, 25.65],
+        /*5*/ [13.75, 14.35, 15.35, 16.60, 18.85, 21.00, 23.80, 27.45, 27.45],
+        /*6*/ [14.30, 14.70, 15.65, 17.15, 19.80, 22.45, 25.75, 29.75, 29.75],
+        /*7*/ [14.80, 15.20, 16.20, 17.90, 20.85, 23.95, 27.65, 32.00, 32.00],
+        /*8*/ [15.40, 15.65, 16.60, 18.45, 21.80, 25.50, 29.85, 34.55, 34.55],
+        /*9*/ [15.90, 16.20, 17.05, 19.10, 22.80, 26.95, 32.15, 37.10, 37.10],
+        /*10*/[16.75, 17.10, 18.05, 20.20, 24.25, 28.90, 34.70, 40.85, 40.85]
+      ],
+      perExtraLb: [0.6, 0.6, 0.7, 0.9, 1.2, 1.6, 2.2, 2.8, 2.8],
+      // Rough USPS zones from Santo Domingo (ZIP 870xx), by the first 3 digits of the buyer's ZIP:
+      // [from, to, zone]. Anything not listed counts as zone 7.
+      zones: [
+        [870, 875, 2], [877, 884, 3], [790, 799, 4], [800, 816, 4], [840, 847, 4], [850, 865, 4],
+        [660, 679, 4], [730, 749, 4], [820, 831, 5], [832, 838, 5], [889, 898, 5], [900, 935, 5],
+        [750, 789, 5], [680, 693, 5], [570, 577, 5], [590, 599, 5], [630, 658, 5], [500, 528, 5],
+        [716, 729, 5], [936, 961, 6], [970, 979, 6], [580, 588, 6], [700, 714, 6], [600, 629, 6],
+        [530, 567, 6], [460, 479, 6], [400, 427, 6], [370, 397, 6], [350, 369, 6], [980, 994, 7],
+        [330, 334, 8], [100, 149, 8], [70, 89, 8], [10, 69, 8], [995, 999, 8], [967, 969, 8], [6, 9, 8]
+      ]
+    },
     designs: [
       { group: "dino", id: "dinosaur",  title: "Dinosaur",                  extra: 0,  imgs: ["images/dinosaur.jpg", "images/designs/dino-only.jpg"],
         blurb: "Just dinosaurs: one or more smiling dinosaurs around the mug. The number and placement vary." },
@@ -469,11 +503,12 @@
             <label class="choice"><input type="radio" name="fulfillment" value="Local delivery (Santo Domingo Pueblo)">
               <span>Local delivery in Santo Domingo Pueblo<br><span class="help">I'll message you to set up a delivery time.</span></span></label>
             <label class="choice"><input type="radio" name="fulfillment" value="Shipping">
-              <span>Shipping<br><span class="help">Shipping is extra. I'll message you the cost before sending.</span></span></label>
+              <span>Shipping<br><span class="help">Shipping is extra. You'll see an estimate below, and I'll email you the exact cost before sending.</span></span></label>
           </fieldset>
-          <label class="field" id="addressField" style="display:none">Shipping address
+          <label class="field" id="addressField" style="display:none">Shipping address <span class="help">Include your ZIP code to see a shipping estimate.</span>
             <textarea name="address" rows="3"></textarea>
           </label>
+          <p class="note ship-est" id="shipEstForm" style="display:none"></p>
 
           <fieldset>
             <legend>How would you like to pay?</legend>
@@ -506,7 +541,8 @@
         <div class="row big"><span>Total</span><span id="tTotal">$0</span></div>
         <div class="row due"><span>Pay now</span><span id="tNow">$0</span></div>
         <div class="row"><span>Due at pickup</span><span id="tLater">$0</span></div>
-        <p class="note" id="shipNote" style="display:none">Shipping cost is added separately.</p>
+        <div class="row" id="shipRow" style="display:none"><span>Shipping (estimate)</span><span id="shipEst">—</span></div>
+        <p class="note" id="shipNote" style="display:none">Shipping is paid separately, not in the total above. I'll email you the exact cost.</p>
         <p class="note">Discounts don't combine. You automatically get whichever saves you more.</p>
         <button class="btn" id="submitBtn" style="width:100%;margin-top:14px" disabled>Review order</button>
         <div class="err" id="err"></div>
@@ -817,7 +853,42 @@
     updateBar();
     $("#tNow").textContent = money(t.now);
     $("#tLater").textContent = money(t.later);
+    showShip();
     validate();
+  }
+
+  // ---- shipping estimate ----
+  function zipFrom(text) {
+    const m = String(text || "").match(/\b(\d{5})(?:-\d{4})?\b(?![\s\S]*\b\d{5}\b)/);
+    return m ? m[1] : "";
+  }
+  function shipEstimate(mugs, zip) {
+    const S = CONFIG.shipping;
+    if (!S || !mugs || !/^\d{5}$/.test(zip)) return null;
+    const z3 = parseInt(zip.slice(0, 3), 10);
+    const hit = S.zones.find(([a, b]) => z3 >= a && z3 <= b);
+    const zone = hit ? hit[2] : 7;
+    const lbs = Math.ceil(S.firstMugLbs + S.eachExtraLbs * (mugs - 1));
+    const row = Math.min(lbs, S.rates.length);
+    let cost = S.rates[row - 1][zone - 1] + Math.max(0, lbs - S.rates.length) * S.perExtraLb[zone - 1];
+    cost += S.packingFee;
+    const low = Math.round(cost), high = Math.round(cost * (1 + S.rangePercent / 100));
+    return { low, high, zone, lbs, zip, label: low === high ? money(low) : `${money(low)}–${money(high)}` };
+  }
+  function currentShip() {
+    if (form.fulfillment.value !== "Shipping") return null;
+    return shipEstimate(cart.length, zipFrom(form.address.value));
+  }
+  function showShip() {
+    const shipping = form.fulfillment.value === "Shipping";
+    const est = currentShip();
+    $("#shipRow").style.display = shipping ? "flex" : "none";
+    $("#shipEst").textContent = est ? "about " + est.label : (cart.length ? "add your ZIP" : "—");
+    const fe = $("#shipEstForm");
+    fe.style.display = shipping ? "block" : "none";
+    fe.innerHTML = !cart.length ? "Add a mug to see a shipping estimate."
+      : est ? `Estimated shipping to ${est.zip}: <strong>about ${est.label}</strong> for ${cart.length} ${cart.length === 1 ? "mug" : "mugs"} (USPS Ground Advantage, with tracking). This isn't charged now. I'll email you the exact cost before sending.`
+      : "Type your ZIP code in the address to see a shipping estimate.";
   }
 
   const form = $("#infoForm");
@@ -840,6 +911,7 @@
     $("#shipNote").style.display = ful === "Shipping" ? "block" : "none";
     render();
   });
+  form.address.addEventListener("input", showShip);
 
   function orderId() {
     const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -867,7 +939,8 @@
         dueNow: String(t.now), dueAtPickup: String(t.later),
         fulfillment: f.get("fulfillment"), address: (f.get("address") || "").trim(),
         cashappName: f.get("cashappName").trim(), gift: f.get("gift") || "",
-        notes: (replacing ? `UPDATE — replaces order ${replacing}. ` : "") + notes
+        notes: (replacing ? `UPDATE — replaces order ${replacing}. ` : "")
+          + (currentShip() ? `Shipping estimate shown: ${currentShip().label} (zone ~${currentShip().zone}, ~${currentShip().lbs} lb). ` : "") + notes
       }
     };
   }
@@ -894,7 +967,8 @@
       <div class="block"><div class="label">Your info</div>
         ${esc(data.name)} · ${esc(data.email)}${data.social ? " · " + esc(data.social) : ""}${data.phone ? " · " + esc(data.phone) : ""}</div>
       <div class="block"><div class="label">Getting your mugs</div>
-        ${esc(data.fulfillment)}${data.address ? "<br>" + esc(data.address).replace(/\n/g, "<br>") : ""}</div>`;
+        ${esc(data.fulfillment)}${data.address ? "<br>" + esc(data.address).replace(/\n/g, "<br>") : ""}
+        ${currentShip() ? `<br><span class="help">Estimated shipping: about ${currentShip().label}, paid separately. I'll email you the exact cost.</span>` : ""}</div>`;
     $("#sendErr").style.display = "none";
     $("#reviewConfirm").disabled = false;
     $("#reviewConfirm").textContent = replacing ? "Send updated order" : "Place pre-order";

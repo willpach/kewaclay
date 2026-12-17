@@ -45,8 +45,8 @@
     // Rates: USPS retail Ground Advantage, Notice 123 (effective Oct 4, 2026). USPS usually raises
     // prices in January, so check usps.com and update the table when that happens.
     shipping: {
-      firstMugLbs: 2,      // one 16 oz mug, boxed and padded
-      eachExtraLbs: 1.3,   // each additional mug in the same box
+      firstMugLbs: 1.5,    // one 16 oz mug, boxed and padded (Dec 2026 box to 86042: 1 lb 7.2 oz)
+      eachExtraLbs: 0.75,  // each additional mug in the same box (2 mugs to 64152: 2 lb 2.5 oz)
       packingFee: 3,       // box, bubble wrap, tape
       rangePercent: 15,    // show "about $X–$Y", where Y = X + this %
       // price by pound (1–10 lb), zones 1–9. Over 10 lb uses the 10 lb row plus perExtraLb.
@@ -66,7 +66,7 @@
       // Rough USPS zones from Santo Domingo (ZIP 870xx), by the first 3 digits of the buyer's ZIP:
       // [from, to, zone]. Anything not listed counts as zone 7.
       zones: [
-        [870, 875, 2], [877, 884, 3], [790, 799, 4], [800, 816, 4], [840, 847, 4], [850, 865, 4],
+        [870, 875, 2], [877, 884, 3], [790, 799, 4], [800, 816, 4], [840, 847, 4], [850, 859, 4], [860, 865, 3],
         [660, 679, 4], [730, 749, 4], [820, 831, 5], [832, 838, 5], [889, 898, 5], [900, 935, 5],
         [750, 789, 5], [680, 693, 5], [570, 577, 5], [590, 599, 5], [630, 658, 5], [500, 528, 5],
         [716, 729, 5], [936, 961, 6], [970, 979, 6], [580, 588, 6], [700, 714, 6], [600, 629, 6],

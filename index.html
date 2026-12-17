@@ -484,7 +484,7 @@
 
   <section id="mugDesigns" class="tab-mugs">
     <h2 id="mugH">1. Pick your designs</h2>
-    <p class="sub" id="mugSub">Tap “Add mug” for each one you want. You can add the same design more than once.</p>
+    <p class="sub" id="mugSub">Tap “Add mug” for each one you want. You can add the same design more than once. <strong>Tap a photo to see more pictures of that design.</strong></p>
     <h3 class="group-h">Dinosaur mugs <span class="by">by William Andrew Pacheco</span></h3>
     <div class="grid" id="designGrid"></div>
     <h3 class="group-h">Horse &amp; Pteranodon mugs <span class="by">new designs</span></h3>
@@ -741,7 +741,7 @@
     $("#tabNow").parentNode.prepend($("#tabNow"));   // sold out: "Available now" leads again
     $("#mugDesigns").classList.add("mini");
     $("#mugH").textContent = "Mugs: sold out this round";
-    $("#mugSub").textContent = "Tap a design to join the waitlist, and I'll email you when the next round opens.";
+    $("#mugSub").textContent = "Tap a design to join the waitlist, and I'll email you when the next round opens. Tap a photo to see more pictures.";
   }
 
   // Tabs: "Available now" first, "Mugs" second
@@ -773,7 +773,7 @@
     card.innerHTML = `
       <div class="ph"><img alt="${d.title} mug" src="${d.imgs[0]}" loading="lazy"><div class="fallback" hidden>Photo coming soon</div>
         ${d.caps ? `<span class="cap${/AI/.test(d.caps[0]) ? " ai" : ""}">${d.caps[0]}</span>` : ""}
-        ${d.imgs.length > 1 ? `<span class="hint">1 / ${d.imgs.length}</span><div class="dots">${d.imgs.map((_, i) => `<span class="${i ? "" : "on"}"></span>`).join("")}</div>` : ""}</div>
+        ${d.imgs.length > 1 ? `<span class="hint">1 / ${d.imgs.length} · tap for more</span><div class="dots">${d.imgs.map((_, i) => `<span class="${i ? "" : "on"}"></span>`).join("")}</div>` : ""}</div>
       <div class="body">
         <h3>${d.title}</h3>
         <div class="price">${money(price)}${d.extra ? ` <span class="help">(+${money(d.extra)} artist design)</span>` : ""}</div>
@@ -1101,7 +1101,7 @@
       card.innerHTML = `
         <div class="ph">${photos[0] ? `<img alt="${esc(it.item)}" src="${esc(photos[0])}" loading="lazy">` : `<div class="fallback">Photo coming soon</div>`}
           ${sold ? '<span class="sold-badge">SOLD</span>' : ""}
-          ${photos.length > 1 ? `<span class="hint">1 / ${photos.length}</span>` : ""}</div>
+          ${photos.length > 1 ? `<span class="hint">1 / ${photos.length} · tap for more</span>` : ""}</div>
         <div class="body">
           <h3>${esc(it.item)}</h3>
           <div class="price">${priceHtml(it)}</div>

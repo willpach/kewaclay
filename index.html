@@ -81,6 +81,10 @@
         blurb: "Smiling dinosaurs with Mesa Verde and Pueblo-inspired stepped bands and lines. Designs vary." },
       { group: "dino", id: "dinogreek",  title: "Dinosaur with Greek-inspired designs", extra: 0, imgs: ["images/dino-greek.jpg", "images/designs/dino-greek-1.jpg"],
         blurb: "Smiling dinosaurs with Greek-inspired leaf panels and banding. Designs vary." },
+      { group: "horse", id: "horse", title: "Horse", extra: 0,
+        imgs: ["images/designs/horse-bowl-real.jpg", "images/designs/horse-bowl-real-2.jpg", "images/designs/horse-mockup-1.jpg", "images/designs/horse-mockup-2.jpg", "images/designs/horse-mockup-3.jpg"],
+        caps: ["Real: my painted horse bowl", "Real: my painted horse bowl", "AI mockup based on my bowls", "AI mockup based on my bowls", "AI mockup based on my bowls"],
+        blurb: "A galloping horse with stepped Pueblo-inspired designs. New design! The first photos are horse bowls I painted. The mug pictures are AI-generated mockups based on those bowls, to show the idea. Your mug will be hand-painted by me and will look different." },
       { group: "pattern", id: "mesaverde", title: "Mesa Verde–inspired", extra: 0, imgs: ["images/mesaverde.jpg"],
         blurb: "No dinosaurs: stepped, hatched and geometric Mesa Verde–inspired patterns. Designs will vary." },
       { group: "pattern", id: "greek", title: "Greek-inspired", extra: 0, imgs: ["images/greek.jpg", "images/designs/greek-nodino-1.jpg"],
@@ -188,6 +192,8 @@
   .card .ph .dots { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
   .card .ph .dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.6); border: 1px solid rgba(0,0,0,.4); }
   .card .ph .dots span.on { background: #fff; border-color: #000; }
+  .card .ph .cap { position: absolute; left: 8px; top: 8px; background: rgba(255,255,255,.92); color: #141414; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+  .card .ph .cap.ai { background: #141414; color: #fff; }
   .card .ph .hint { position: absolute; top: 8px; right: 8px; background: rgba(20,20,20,.7); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; }
   .card .ph .fallback[hidden] { display: none; }
   .card .ph .fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 13px; padding: 12px; }
@@ -469,6 +475,8 @@
     <p class="sub" id="mugSub">Tap “Add mug” for each one you want. You can add the same design more than once.</p>
     <h3 class="group-h">Dinosaur mugs <span class="by">by William Andrew Pacheco</span></h3>
     <div class="grid" id="designGrid"></div>
+    <h3 class="group-h">Horse mugs <span class="by">new design</span></h3>
+    <div class="grid" id="horseGrid"></div>
     <h3 class="group-h">Pattern mugs (no dinosaurs)</h3>
     <div class="grid" id="patternGrid"></div>
   </section>
@@ -752,6 +760,7 @@
     card.className = "card";
     card.innerHTML = `
       <div class="ph"><img alt="${d.title} mug" src="${d.imgs[0]}" loading="lazy"><div class="fallback" hidden>Photo coming soon</div>
+        ${d.caps ? `<span class="cap${/AI/.test(d.caps[0]) ? " ai" : ""}">${d.caps[0]}</span>` : ""}
         ${d.imgs.length > 1 ? `<span class="hint">1 / ${d.imgs.length}</span><div class="dots">${d.imgs.map((_, i) => `<span class="${i ? "" : "on"}"></span>`).join("")}</div>` : ""}</div>
       <div class="body">
         <h3>${d.title}</h3>
@@ -768,6 +777,8 @@
         img.src = d.imgs[k];
         card.querySelectorAll(".dots span").forEach((el, i) => el.classList.toggle("on", i === k));
         card.querySelector(".hint").textContent = `${k + 1} / ${d.imgs.length}`;
+        const cap = card.querySelector(".cap");
+        if (cap && d.caps) { cap.textContent = d.caps[k] || ""; cap.classList.toggle("ai", /AI/.test(d.caps[k] || "")); }
       });
     }
     card.querySelector("button").addEventListener("click", () => {
@@ -782,7 +793,7 @@
       const btn = card.querySelector("button");
       btn.textContent = "Added ✓"; setTimeout(() => btn.textContent = "Add mug", 900);
     });
-    ({ artist: $("#artistGrid"), pattern: $("#patternGrid") }[d.group] || grid).appendChild(card);
+    ({ artist: $("#artistGrid"), pattern: $("#patternGrid"), horse: $("#horseGrid") }[d.group] || grid).appendChild(card);
   });
 
   function linePrice(item) {

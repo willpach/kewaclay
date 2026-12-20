@@ -1294,6 +1294,13 @@
   render();
 })();
 </script>
+<script>
+  // Count every page view under /kewaclay/ on the shared puebloeats dashboard,
+  // whether the site is opened at github.io/kewaclay/ or kewaclay.pages.dev.
+  window.goatcounter = {
+    path: function (p) { return p.indexOf("/kewaclay") === 0 ? p : "/kewaclay" + p; }
+  };
+</script>
 <script data-goatcounter="https://puebloeats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

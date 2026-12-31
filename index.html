@@ -481,7 +481,7 @@
       </div>
       <div id="cmDone" style="display:none;text-align:center">
         <h2 style="font-size:26px">Request sent</h2>
-        <p class="sub" style="margin:0">Thank you. I'll email you within a few days with ideas and a price. Questions? Email me: <a href="mailto:kewaeats@gmail.com?subject=Commission%20question">kewaeats@gmail.com</a></p>
+        <p class="sub" style="margin:0">Thank you. I'll email you within a few days with ideas and a price. Questions? Email me: <a href="mailto:hello@willpacheco.com?subject=Commission%20question">hello@willpacheco.com</a></p>
       </div>
     </form>
     <p class="ex-note">&copy; 2026 William Andrew Pacheco / Kewa Clay. All designs and photos are copyrighted.</p>
@@ -582,7 +582,7 @@
         <button class="btn" id="submitBtn" style="width:100%;margin-top:14px" disabled>Review order</button>
         <div class="err" id="err"></div>
         <p class="note">After you submit, you'll get a Cash App link for your payment. Your order is held once the payment comes in.</p>
-        <p class="note">Questions? Email me: <a href="mailto:kewaeats@gmail.com?subject=Mug%20order%20question">kewaeats@gmail.com</a></p>
+        <p class="note">Questions? Email me: <a href="mailto:hello@willpacheco.com?subject=Mug%20order%20question">hello@willpacheco.com</a></p>
       </aside>
     </div>
   </section>
@@ -622,7 +622,7 @@
       </div>
       <div id="waitDone" style="display:none;text-align:center">
         <h2 style="font-size:26px">You're on the list!</h2>
-        <p class="sub" style="margin:0">Thank you. I'll email you as soon as the next round opens. Questions? Email me: <a href="mailto:kewaeats@gmail.com?subject=Mug%20waitlist%20question">kewaeats@gmail.com</a></p>
+        <p class="sub" style="margin:0">Thank you. I'll email you as soon as the next round opens. Questions? Email me: <a href="mailto:hello@willpacheco.com?subject=Mug%20waitlist%20question">hello@willpacheco.com</a></p>
       </div>
     </form>
   </section>
@@ -639,7 +639,7 @@
     <p class="sub" style="margin-top:22px">I'll email or message you to confirm. <span id="doneReady"></span></p>
     <p class="note" id="doneUpdateNote" style="display:none"></p>
     <p class="note">Need to change it later? Use “Already ordered and need to change it?” at the top of this page with your order number.</p>
-    <p class="note">Questions? Email me: <a href="mailto:kewaeats@gmail.com?subject=Mug%20order%20question">kewaeats@gmail.com</a></p>
+    <p class="note">Questions? Email me: <a href="mailto:hello@willpacheco.com?subject=Mug%20order%20question">hello@willpacheco.com</a></p>
     <button type="button" class="btn ghost again" id="againBtn">Place another order</button>
   </section>
 </main>
@@ -701,7 +701,7 @@
       <div class="oid" id="buyId" style="font-size:26px;font-weight:800;letter-spacing:.06em;border:2px dashed var(--ink);display:inline-block;padding:6px 16px;border-radius:10px;margin:6px 0 12px"></div>
       <p>Please pay <strong id="buyPay"></strong> on Cash App and put your order number in the note.</p>
       <a class="btn" id="buyLink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Pay with Cash App</a>
-      <p class="note">I'll email you to arrange pickup or shipping. Questions? Email me: <a href="mailto:kewaeats@gmail.com">kewaeats@gmail.com</a></p>
+      <p class="note">I'll email you to arrange pickup or shipping. Questions? Email me: <a href="mailto:hello@willpacheco.com">hello@willpacheco.com</a></p>
       <div class="actions" style="justify-content:center"><button type="button" class="btn ghost" id="buyClose">Close</button></div>
     </div>
   </form>
@@ -727,7 +727,7 @@
   </div>
 </div>
 <div class="steps" aria-hidden="true"></div>
-<footer class="wrap">Questions? Email me: <a href="mailto:kewaeats@gmail.com?subject=Mug%20order%20question">kewaeats@gmail.com</a> · Kewa Clay · Every piece is hand-painted and fired with care. Mugs are food safe · hand-wash only.<br>&copy; 2026 William Andrew Pacheco / Kewa Clay. All designs and photos are copyrighted. Please don't copy or reuse them without permission.</footer>
+<footer class="wrap">Questions? Email me: <a href="mailto:hello@willpacheco.com?subject=Mug%20order%20question">hello@willpacheco.com</a> · Kewa Clay · Every piece is hand-painted and fired with care. Mugs are food safe · hand-wash only.<br>&copy; 2026 William Andrew Pacheco / Kewa Clay. All designs and photos are copyrighted. Please don't copy or reuse them without permission.</footer>
 <div class="band" aria-hidden="true"></div>
 
 <script>
@@ -1028,8 +1028,8 @@
     } catch (e) {
       btn.disabled = false; btn.textContent = replacing ? "Send updated order" : "Place pre-order";
       err.innerHTML = e.message === "no-endpoint"
-        ? "The order form isn't connected yet. Please email your order to kewaeats@gmail.com instead."
-        : "Something went wrong sending your order. Please try again, or email your order to kewaeats@gmail.com.";
+        ? "The order form isn't connected yet. Please email your order to hello@willpacheco.com instead."
+        : "Something went wrong sending your order. Please try again, or email your order to hello@willpacheco.com.";
       err.style.display = "block";
       return;
     }
@@ -1204,7 +1204,7 @@
       }) });
     } catch (e) {
       btn.disabled = false; btn.textContent = "Buy it";
-      err.innerHTML = "Something went wrong. Please email kewaeats@gmail.com to buy this piece."; err.style.display = "block"; return;
+      err.innerHTML = "Something went wrong. Please email hello@willpacheco.com to buy this piece."; err.style.display = "block"; return;
     }
     const tag = CONFIG.cashtag.replace(/^\$/, "");
     $("#buyId").textContent = id; $("#buyPay").textContent = money(price);
@@ -1263,7 +1263,7 @@
       }) });
     } catch (e) {
       btn.disabled = false; btn.textContent = "Join the waitlist";
-      err.innerHTML = "Something went wrong. Please email kewaeats@gmail.com to join the waitlist.";
+      err.innerHTML = "Something went wrong. Please email hello@willpacheco.com to join the waitlist.";
       err.style.display = "block"; return;
     }
     $("#waitBody").style.display = "none"; $("#waitDone").style.display = "block";
@@ -1291,7 +1291,7 @@
       }) });
     } catch (e) {
       btn.disabled = false; btn.textContent = "Send request";
-      err.innerHTML = "Something went wrong. Please email kewaeats@gmail.com with your request.";
+      err.innerHTML = "Something went wrong. Please email hello@willpacheco.com with your request.";
       err.style.display = "block"; return;
     }
     $("#cmBody").style.display = "none"; $("#cmDone").style.display = "block";

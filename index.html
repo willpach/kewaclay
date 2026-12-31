@@ -15,12 +15,12 @@
     shopName: "Kewa Clay",
     cashtag: "$WillPachecoClay",       // ← your Cash App $cashtag
     endpoint: "https://script.google.com/macros/s/AKfycbzmRh3w_ziBBOd7Vd1VH3CGSjHeaEyxBDKl3Lhz6a1rDq6ydiQf-WzaEI4x5YV8JHlrmQ/exec", // Google Sheet connection
-    deadline: "2027-01-02T23:59:00-07:00",
+    deadline: "2027-01-15T23:59:00-07:00",
     soldOut: false,                    // true = this round is full: no new orders
     // Mug countdown. The page asks the Sheet how many mugs have been ordered since roundStart
     // and shows the rest. If the Sheet can't be reached, it shows mugsLeft instead.
     mugsTotal: 30,                     // mugs in this round
-    mugsLeft: 29,                      // fallback number, used only if the live count fails
+    mugsLeft: 26,                      // fallback number, used only if the live count fails
     roundStart: "2026-12-13T00:00:00-07:00",   // orders before this date belong to an earlier round
     showInventory: true,
     // Sale on the "Available now" pieces. Prices round to the dollar; the glaze add-on stays full price.
@@ -29,8 +29,8 @@
             name: "Black Friday sale", datesLabel: "now through Mon, Nov 30" },
     glazePrice: 15,                    // add-on to glaze a decorative piece food safe
     glazeReadyLabel: "ready after the Dec 5 firing (pickup week of Dec 7)",               // "Available now" section, read from the Inventory tab of the Sheet
-    deadlineLabel: "Friday, Jan 2",
-    readyLabel: "Pickup starts the week of Jan 10",
+    deadlineLabel: "Friday, Jan 15",
+    readyLabel: "Mugs will be ready for pickup by Jan 31",
     basePrice: 35,
     nameExtra: 5,
     depositPercent: 50,                // deposit = this % of the order total, rounded up to the dollar
@@ -81,6 +81,12 @@
         blurb: "Smiling dinosaurs with Mesa Verde and Pueblo-inspired stepped bands and lines. Designs vary." },
       { group: "dino", id: "dinogreek",  title: "Dinosaur with Greek-inspired designs", extra: 0, imgs: ["images/dino-greek.jpg", "images/designs/dino-greek-1.jpg"],
         blurb: "Smiling dinosaurs with Greek-inspired leaf panels and banding. Designs vary." },
+      { group: "kewa", id: "kewabands", title: "Kewa Pueblo: Triangle bands", extra: 0, imgs: ["images/designs/kewa-bands.jpg"],
+        blurb: "Bold bands of triangles, half circles and lines all the way around the mug. New design! Each one is hand-painted, so yours will vary." },
+      { group: "kewa", id: "kewapanels", title: "Kewa Pueblo: Open panels", extra: 0, imgs: ["images/designs/kewa-panels.jpg"],
+        blurb: "Large rounded panels framed by geometric bands at the top and bottom. New design! Each one is hand-painted, so yours will vary." },
+      { group: "kewa", id: "kewasheep", title: "Kewa Pueblo: Bighorn sheep", extra: 0, imgs: ["images/designs/kewa-sheep.jpg"],
+        blurb: "A bighorn sheep with big curling horns, set in a rounded frame. New design! Each one is hand-painted, so yours will vary." },
       { group: "horse", id: "horse", title: "Horse", extra: 0,
         imgs: ["images/designs/horse-bowl-real.jpg", "images/designs/horse-bowl-real-2.jpg", "images/designs/horse-mockup-1.jpg", "images/designs/horse-mockup-2.jpg", "images/designs/horse-mockup-3.jpg"],
         caps: ["Real: my painted horse bowl", "Real: my painted horse bowl", "AI mockup based on my bowls", "AI mockup based on my bowls", "AI mockup based on my bowls"],
@@ -316,13 +322,13 @@
   <div class="kicker" id="kicker">Hand-painted black on white pottery</div>
   <h1 id="heroTitle">Kewa Clay</h1>
   <p class="tagline">Pottery by William Andrew Pacheco</p>
-  <p id="heroText">Hand-painted dinosaur mugs, fired in small batches. Every one is one of a kind.</p>
+  <p id="heroText"><strong>A new round of mug orders is open!</strong> Hand-painted mugs with dinosaurs and new Kewa Pueblo designs, fired in small batches. Every one is one of a kind.</p>
   <p class="limited" id="limitedNote">Only 30 mugs available this round.</p>
   <div class="facts">
     <span class="fact">16 oz · $35</span>
     <span class="fact">Save on 2 or 4</span>
-    <span class="fact" id="factDeadline">Orders close Jan 2</span>
-    <span class="fact" id="factReady">Pickup week of Jan 10</span>
+    <span class="fact" id="factDeadline">Orders close Jan 15</span>
+    <span class="fact" id="factReady">Pickup by Jan 31</span>
   </div>
   <p class="help" style="margin-top:12px"><a href="#goodToKnow" data-go="mugs" style="color:inherit">Mug care, deposit &amp; details ↓</a></p>
   <div class="update-box">
@@ -487,6 +493,8 @@
     <p class="sub" id="mugSub">Tap “Add mug” for each one you want. You can add the same design more than once. <strong>Tap a photo to see more pictures of that design.</strong></p>
     <h3 class="group-h">Dinosaur mugs <span class="by">by William Andrew Pacheco</span></h3>
     <div class="grid" id="designGrid"></div>
+    <h3 class="group-h">Kewa Pueblo Designs <span class="by">new designs</span></h3>
+    <div class="grid" id="kewaGrid"></div>
     <h3 class="group-h">Horse &amp; Pteranodon mugs <span class="by">new designs</span></h3>
     <div class="grid" id="horseGrid"></div>
     <h3 class="group-h">Pattern mugs (no dinosaurs)</h3>
@@ -519,7 +527,7 @@
           <fieldset>
             <legend>How will you get your mugs?</legend>
             <label class="choice"><input type="radio" name="fulfillment" value="Pickup — arrange when ready" checked>
-              <span>Pick up when it's ready<br><span class="help">Mugs are ready starting the week of Jan 10. I'll message you to arrange a time and place.</span></span></label>
+              <span>Pick up when it's ready<br><span class="help">Mugs will be ready by Jan 31. I'll message you to arrange a time and place.</span></span></label>
             <label class="choice"><input type="radio" name="fulfillment" value="Local delivery (Santo Domingo Pueblo)">
               <span>Local delivery in Santo Domingo Pueblo<br><span class="help">I'll message you to set up a delivery time.</span></span></label>
             <label class="choice"><input type="radio" name="fulfillment" value="Shipping">
@@ -638,7 +646,7 @@
       <div><h3>Size &amp; price</h3><p>All mugs are 16 oz and $35. Add a custom name for $5.</p></div>
       <div><h3>Deals</h3><p>Save $5 on 2 mugs or $20 on 4. Or pay in full and save $2 per mug. Discounts don't combine; you automatically get the bigger one.</p></div>
       <div><h3>Deposit</h3><p>50% of your total (at least $20) holds your order. The rest is due at pickup. Pay with Cash App ($WillPachecoClay).</p></div>
-      <div><h3>Dates</h3><p>Orders close Friday, Jan 2. Mugs are ready starting the week of Jan 10. I'll email you to arrange pickup, delivery or shipping.</p></div>
+      <div><h3>Dates</h3><p>Orders close Friday, Jan 15. Mugs will be ready by Jan 31. I'll email you to arrange pickup, delivery or shipping.</p></div>
     </div>
   </div>
 </section>
@@ -725,7 +733,7 @@
 
   // Labels from config
   $("#factDeadline").textContent = "Orders close " + CONFIG.deadlineLabel.replace(/^\w+, /, "");
-  $("#factReady").textContent = CONFIG.readyLabel.replace("Pickup starts the week of Monday,", "Pickup week of");
+  $("#factReady").textContent = CONFIG.readyLabel.replace("Mugs will be ready for pickup by", "Pickup by");
 
   // Closed after deadline
   const closed = CONFIG.soldOut || Date.now() > new Date(CONFIG.deadline).getTime();
@@ -805,7 +813,7 @@
       const btn = card.querySelector("button");
       btn.textContent = "Added ✓"; setTimeout(() => btn.textContent = "Add mug", 900);
     });
-    ({ artist: $("#artistGrid"), pattern: $("#patternGrid"), horse: $("#horseGrid") }[d.group] || grid).appendChild(card);
+    ({ artist: $("#artistGrid"), pattern: $("#patternGrid"), horse: $("#horseGrid"), kewa: $("#kewaGrid") }[d.group] || grid).appendChild(card);
   });
 
   function linePrice(item) {

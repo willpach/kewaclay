@@ -1,0 +1,7 @@
+// Settings for the willpacheco.com front page (Cloudflare Worker "willpacheco").
+// It serves only the "home" folder. Deploy command: npx wrangler deploy -c home.jsonc
+{
+  "name": "willpacheco",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./home" }
+}

@@ -19,6 +19,7 @@
     soldOut: false,                    // true = this round is full: no new orders
     // Mug countdown. The page asks the Sheet how many mugs have been ordered since roundStart
     // and shows the rest. If the Sheet can't be reached, it shows mugsLeft instead.
+    showMugCount: false,               // true = show "Only N mugs available this round" at the top
     mugsTotal: 30,                     // mugs in this round
     mugsLeft: 26,                      // fallback number, used only if the live count fails
     roundStart: "2026-12-13T00:00:00-07:00",   // orders before this date belong to an earlier round
@@ -83,8 +84,10 @@
         blurb: "Smiling dinosaurs with Greek-inspired leaf panels and banding. Designs vary." },
       { group: "kewa", id: "kewageo", title: "Kewa Pueblo: Geometric", extra: 0, imgs: ["images/designs/kewa-bands.jpg", "images/designs/kewa-panels.jpg"],
         blurb: "Bold Kewa Pueblo geometric designs all the way around the mug: triangles, half circles, rounded panels and lines. New design! Designs will vary." },
-      { group: "kewa", id: "kewaanimal", title: "Kewa Pueblo: Animal or bird", extra: 0, imgs: ["images/designs/kewa-sheep.jpg"],
-        blurb: "An animal or bird painted in a rounded frame, like the one in the photo. New design! The animal or bird will vary." },
+      // choices: buyers pick one; each choice gets its own "Add" button and shows by name in the order
+      { group: "kewa", id: "kewaanimal", title: "Kewa Pueblo: Horned sheep or bird", extra: 0, imgs: ["images/designs/kewa-sheep.jpg"],
+        choices: ["Horned sheep", "Bird"], choicePrefix: "Kewa Pueblo: ",
+        blurb: "Pick a horned sheep or a bird. The photo shows the horned sheep; there's no bird photo yet. New design! Each one is hand-painted, so yours will vary." },
       { group: "horse", id: "horse", title: "Horse", extra: 0,
         imgs: ["images/designs/horse-bowl-real.jpg", "images/designs/horse-bowl-real-2.jpg", "images/designs/horse-mockup-1.jpg", "images/designs/horse-mockup-2.jpg", "images/designs/horse-mockup-3.jpg"],
         caps: ["Real: my painted horse bowl", "Real: my painted horse bowl", "AI mockup based on my bowls", "AI mockup based on my bowls", "AI mockup based on my bowls"],
@@ -321,7 +324,7 @@
   <h1 id="heroTitle">Kewa Clay</h1>
   <p class="tagline">Pottery by William Andrew Pacheco</p>
   <p id="heroText"><strong>A new round of mug orders is open!</strong> Hand-painted mugs with dinosaurs and new Kewa Pueblo designs, fired in small batches. Every one is one of a kind.</p>
-  <p class="limited" id="limitedNote">Only 30 mugs available this round.</p>
+  <p class="limited" id="limitedNote" style="display:none">Only 30 mugs available this round.</p>
   <div class="facts">
     <span class="fact">16 oz · $35</span>
     <span class="fact">Save on 2 or 4</span>
@@ -784,7 +787,7 @@
         <h3>${d.title}</h3>
         <div class="price">${money(price)}${d.extra ? ` <span class="help">(+${money(d.extra)} artist design)</span>` : ""}</div>
         <div class="blurb">${d.blurb}</div>
-        <button class="btn${closed ? " ghost" : ""}" type="button">${closed ? "Sold out · Join waitlist" : "Add mug"}</button>
+        ${(closed ? ["Sold out · Join waitlist"] : d.choices ? d.choices.map(c => "Add " + c.toLowerCase()) : ["Add mug"]).map(l => `<button class="btn${closed ? " ghost" : ""}" type="button">${l}</button>`).join("")}
       </div>`;
     const img = card.querySelector("img");
     img.addEventListener("error", () => { img.style.display = "none"; card.querySelector(".fallback").hidden = false; });
@@ -799,21 +802,26 @@
         if (cap && d.caps) { cap.textContent = d.caps[k] || ""; cap.classList.toggle("ai", /AI/.test(d.caps[k] || "")); }
       });
     }
-    card.querySelector("button").addEventListener("click", () => {
+    card.querySelectorAll("button").forEach((btn, bi) => btn.addEventListener("click", () => {
       if (closed) {
         const cb = document.querySelector(`#waitDesigns input[value="${d.title}"]`);
         if (cb) cb.checked = true;
         $("#waitlist").scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
-      cart.push({ key: nextKey++, design: d.id, hasName: false, name: "" });
+      cart.push({ key: nextKey++, design: d.id, choice: d.choices ? d.choices[bi] : "", hasName: false, name: "" });
       render();
-      const btn = card.querySelector("button");
-      btn.textContent = "Added ✓"; setTimeout(() => btn.textContent = "Add mug", 900);
-    });
+      const label = d.choices ? "Add " + d.choices[bi].toLowerCase() : "Add mug";
+      btn.textContent = "Added ✓"; setTimeout(() => btn.textContent = label, 900);
+    }));
     ({ artist: $("#artistGrid"), pattern: $("#patternGrid"), horse: $("#horseGrid"), kewa: $("#kewaGrid") }[d.group] || grid).appendChild(card);
   });
 
+  // Name shown in the cart, the summary and the Sheet (uses the buyer's pick when a design has choices)
+  function itemTitle(item) {
+    const d = designs[item.design];
+    return item.choice ? (d.choicePrefix || d.title + ": ") + item.choice : d.title;
+  }
   function linePrice(item) {
     return CONFIG.basePrice + designs[item.design].extra + (item.hasName ? CONFIG.nameExtra : 0);
   }
@@ -837,11 +845,10 @@
     else {
       c.innerHTML = "";
       cart.forEach((item, idx) => {
-        const d = designs[item.design];
         const el = document.createElement("div");
         el.className = "line";
         el.innerHTML = `
-          <div class="t">Mug ${idx + 1}: ${d.title}</div>
+          <div class="t">Mug ${idx + 1}: ${itemTitle(item)}</div>
           <div class="p">${money(linePrice(item))}</div>
           <div class="opts">
             <label><input type="checkbox" ${item.hasName ? "checked" : ""}> Add a name (+${money(CONFIG.nameExtra)})</label>
@@ -861,11 +868,11 @@
     }
     // summary
     const counts = {};
-    cart.forEach(i => counts[i.design] = (counts[i.design] || 0) + 1);
+    cart.forEach(i => { const k = itemTitle(i); (counts[k] = counts[k] || { n: 0, price: CONFIG.basePrice + designs[i.design].extra }).n++; });
     const names = cart.filter(i => i.hasName).length;
     const t = totals();
-    $("#summaryLines").innerHTML = (Object.entries(counts).map(([id, n]) =>
-      `<div class="row"><span>${n} × ${designs[id].title}</span><span>${money(n * (CONFIG.basePrice + designs[id].extra))}</span></div>`
+    $("#summaryLines").innerHTML = (Object.entries(counts).map(([title, { n, price }]) =>
+      `<div class="row"><span>${n} × ${title}</span><span>${money(n * price)}</span></div>`
     ).join("") + (names ? `<div class="row"><span>${names} × custom name</span><span>${money(names * CONFIG.nameExtra)}</span></div>` : "")
       + (t.discount ? `<div class="row discount"><span>${t.discountLabel}</span><span>−${money(t.discount)}</span></div>` : ""))
       || '<div class="row help"><span>Add a mug to see your total</span></div>';
@@ -955,7 +962,7 @@
   function buildOrder() {
     const f = new FormData(form);
     const t = totals();
-    const mugList = cart.map((i, n) => `${n + 1}) ${designs[i.design].title}${i.hasName ? ` — name: "${i.name.trim()}"` : ""} — ${money(linePrice(i))}`).join("\n");
+    const mugList = cart.map((i, n) => `${n + 1}) ${itemTitle(i)}${i.hasName ? ` — name: "${i.name.trim()}"` : ""} — ${money(linePrice(i))}`).join("\n");
     const notes = f.get("notes").trim();
     return {
       t, f, mugList,
@@ -987,7 +994,7 @@
       : "Please check everything before placing it.";
     $("#reviewBody").innerHTML = `
       <div class="block"><div class="label">Mugs</div>
-        <ul>${cart.map(i => `<li>${esc(designs[i.design].title)}${i.hasName ? ` — name: <strong>“${esc(i.name.trim())}”</strong>` : ""} <span class="help">(${money(linePrice(i))})</span></li>`).join("")}</ul></div>
+        <ul>${cart.map(i => `<li>${esc(itemTitle(i))}${i.hasName ? ` — name: <strong>“${esc(i.name.trim())}”</strong>` : ""} <span class="help">(${money(linePrice(i))})</span></li>`).join("")}</ul></div>
       <div class="block"><div class="label">Total</div>
         ${t.discount ? `<div class="row"><span>Subtotal</span><span>${money(t.subtotal)}</span></div><div class="row discount"><span>${t.discountLabel}</span><span>−${money(t.discount)}</span></div>` : ""}
         <div class="row"><strong>Total</strong><strong>${money(t.total)}</strong></div>
@@ -1209,7 +1216,8 @@
     else if (n === 1) el.textContent = "Only 1 mug left this round.";
     else              el.textContent = "Only " + n + " mugs available this round.";
   }
-  if (CONFIG.mugsTotal) {
+  if (CONFIG.showMugCount && CONFIG.mugsTotal) {
+    if (!closed) $("#limitedNote").style.display = "";
     showMugsLeft(typeof CONFIG.mugsLeft === "number" ? CONFIG.mugsLeft : CONFIG.mugsTotal);
     if (CONFIG.endpoint) {
       fetch(CONFIG.endpoint + "?type=mugs&since=" + encodeURIComponent(CONFIG.roundStart || "") + "&t=" + Date.now())
